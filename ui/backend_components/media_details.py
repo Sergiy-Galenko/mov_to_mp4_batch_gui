@@ -475,6 +475,7 @@ class MediaDetailsMixin:
             settings=dict(latest.get("settings") or {}),
             output_dir=str(latest.get("output_dir") or ""),
             started_at=latest.get("started_at"),
+            language=self._ui_language,
         )
         self._append_log("OK", f"Звіт експортовано: {path}")
 

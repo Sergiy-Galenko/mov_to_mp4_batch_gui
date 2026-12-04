@@ -1078,5 +1078,16 @@
   "quality_custom": "Custom settings",
   "quality_custom_hint": "Custom quality settings are active.",
   "nav_scripting": "JS Scripts & Plugins",
-  "size_unclown": "Unclown size"
+  "size_unknown": "Unknown size",
+  "report.file": "File",
+  "report.status": "Status",
+  "report.message": "Message",
+  "report.output_file": "Output file",
+  "report.total": "Total",
+  "report.success": "Success",
+  "report.failed": "Failed",
+  "report.skipped": "Skipped",
+  "report.output_dir": "Output folder",
+  "report.started_at": "Started at",
+  "report.title": "Conversion report"
 }

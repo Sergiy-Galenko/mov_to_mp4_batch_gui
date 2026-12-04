@@ -1078,5 +1078,16 @@
   "quality_custom": "Własne ustawienia",
   "quality_custom_hint": "Aktywne są własne ustawienia jakości.",
   "nav_scripting": "Skrypty JS i wtyczki",
-  "size_unclown": "Rozmiar unclown"
+  "size_unknown": "Nieznany rozmiar",
+  "report.file": "Plik",
+  "report.status": "Status",
+  "report.message": "Wiadomość",
+  "report.output_file": "Plik wyjściowy",
+  "report.total": "Razem",
+  "report.success": "Sukces",
+  "report.failed": "Błędy",
+  "report.skipped": "Pominięte",
+  "report.output_dir": "Folder wyjściowy",
+  "report.started_at": "Czas rozpoczęcia",
+  "report.title": "Raport konwersji"
 }

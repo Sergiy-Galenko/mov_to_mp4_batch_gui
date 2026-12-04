@@ -9,6 +9,7 @@ import csv
 import html
 import io
 import json
+from app.localization import translate
 import time
 from pathlib import Path
 from typing import Any
@@ -24,18 +25,20 @@ class ReportService:
         settings: dict[str, Any] | None = None,
         output_dir: str = "",
         started_at: float | None = None,
+        language: str = "",
     ) -> str:
         """Render session results as a CSV string."""
+        lang = language or (settings and (settings.get("language") or settings.get("ui_language"))) or "uk"
         output = io.StringIO()
         writer = csv.writer(output, lineterminator="\n")
 
         # Header
         writer.writerow(
             [
-                "Файл",
-                "Статус",
-                "Повідомлення",
-                "Вихідний файл",
+                translate("report.file", lang),
+                translate("report.status", lang),
+                translate("report.message", lang),
+                translate("report.output_file", lang),
             ]
         )
 
@@ -55,14 +58,14 @@ class ReportService:
         failed = sum(1 for r in results if r.get("status") == "failed")
         skipped = sum(1 for r in results if r.get("status") == "skipped")
         writer.writerow([])
-        writer.writerow(["Всього", total])
-        writer.writerow(["Успішно", success])
-        writer.writerow(["Помилок", failed])
-        writer.writerow(["Пропущено", skipped])
+        writer.writerow([translate("report.total", lang), total])
+        writer.writerow([translate("report.success", lang), success])
+        writer.writerow([translate("report.failed", lang), failed])
+        writer.writerow([translate("report.skipped", lang), skipped])
         if output_dir:
-            writer.writerow(["Папка виводу", output_dir])
+            writer.writerow([translate("report.output_dir", lang), output_dir])
         if started_at:
-            writer.writerow(["Час запуску", time.strftime("%Y-%m-%d %H:%M:%S", time.localtime(started_at))])
+            writer.writerow([translate("report.started_at", lang), time.strftime("%Y-%m-%d %H:%M:%S", time.localtime(started_at))])
 
         return output.getvalue()
 
@@ -105,6 +108,7 @@ class ReportService:
         settings: dict[str, Any] | None = None,
         output_dir: str = "",
         started_at: float | None = None,
+        language: str = "",
     ) -> str:
         """Render session results as a standalone HTML report."""
         total = len(results)
@@ -112,6 +116,7 @@ class ReportService:
         failed = sum(1 for r in results if r.get("status") == "failed")
         skipped = sum(1 for r in results if r.get("status") == "skipped")
         started = time.strftime("%Y-%m-%d %H:%M:%S", time.localtime(started_at)) if started_at else ""
+        lang = language or (settings and (settings.get("language") or settings.get("ui_language"))) or "uk"
         rows = []
         for result in results:
             rows.append(
@@ -125,10 +130,10 @@ class ReportService:
         return "\n".join(
             [
                 "<!doctype html>",
-                '<html lang="uk">',
+                f'<html lang="{lang}">',
                 "<head>",
                 '<meta charset="utf-8">',
-                "<title>Conversion report</title>",
+                f"<title>{html.escape(translate('report.title', lang))}</title>",
                 "<style>",
                 "body{font-family:Segoe UI,Arial,sans-serif;margin:24px;color:#18202a;background:#f7f8fa}",
                 "table{width:100%;border-collapse:collapse;background:white}",
@@ -138,16 +143,16 @@ class ReportService:
                 "</style>",
                 "</head>",
                 "<body>",
-                "<h1>Conversion report</h1>",
+                f"<h1>{html.escape(translate('report.title', lang))}</h1>",
                 '<div class="summary">',
-                f'<div class="pill">Всього: {total}</div>',
-                f'<div class="pill">Успішно: {success}</div>',
-                f'<div class="pill">Помилок: {failed}</div>',
-                f'<div class="pill">Пропущено: {skipped}</div>',
-                f'<div class="pill">Папка виводу: {html.escape(output_dir)}</div>' if output_dir else "",
-                f'<div class="pill">Час запуску: {html.escape(started)}</div>' if started else "",
+                f'<div class="pill">{html.escape(translate("report.total", lang))}: {total}</div>',
+                f'<div class="pill">{html.escape(translate("report.success", lang))}: {success}</div>',
+                f'<div class="pill">{html.escape(translate("report.failed", lang))}: {failed}</div>',
+                f'<div class="pill">{html.escape(translate("report.skipped", lang))}: {skipped}</div>',
+                f'<div class="pill">{html.escape(translate("report.output_dir", lang))}: {html.escape(output_dir)}</div>' if output_dir else "",
+                f'<div class="pill">{html.escape(translate("report.started_at", lang))}: {html.escape(started)}</div>' if started else "",
                 "</div>",
-                "<table><thead><tr><th>Файл</th><th>Статус</th><th>Повідомлення</th><th>Вихідний файл</th></tr></thead><tbody>",
+                f"<table><thead><tr><th>{html.escape(translate('report.file', lang))}</th><th>{html.escape(translate('report.status', lang))}</th><th>{html.escape(translate('report.message', lang))}</th><th>{html.escape(translate('report.output_file', lang))}</th></tr></thead><tbody>",
                 "\n".join(rows),
                 "</tbody></table>",
                 "</body></html>",
@@ -163,6 +168,7 @@ class ReportService:
         settings: dict[str, Any] | None = None,
         output_dir: str = "",
         started_at: float | None = None,
+        language: str = "",
     ) -> Path:
         """Export results to a file. Format can be 'csv', 'json', or 'html'.
 
@@ -182,6 +188,7 @@ class ReportService:
                 settings=settings,
                 output_dir=output_dir,
                 started_at=started_at,
+                language=language,
             )
         else:
             content = ReportService.to_csv(
@@ -189,6 +196,7 @@ class ReportService:
                 settings=settings,
                 output_dir=output_dir,
                 started_at=started_at,
+                language=language,
             )
 
         path.parent.mkdir(parents=True, exist_ok=True)

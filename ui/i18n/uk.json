@@ -1086,5 +1086,16 @@
   "quality_custom": "Власні параметри",
   "quality_custom_hint": "Використовуються власні параметри якості.",
   "nav_scripting": "JS-скрипти та плагіни",
-  "size_unclown": "Невідомий розмір"
+  "size_unknown": "Невідомий розмір",
+  "report.file": "Файл",
+  "report.status": "Статус",
+  "report.message": "Повідомлення",
+  "report.output_file": "Вихідний файл",
+  "report.total": "Всього",
+  "report.success": "Успішно",
+  "report.failed": "Помилок",
+  "report.skipped": "Пропущено",
+  "report.output_dir": "Папка виводу",
+  "report.started_at": "Час запуску",
+  "report.title": "Звіт про конвертацію"
 }

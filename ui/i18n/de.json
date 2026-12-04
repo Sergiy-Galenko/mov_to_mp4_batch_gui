@@ -1078,7 +1078,18 @@
   "quality_custom": "Eigene Einstellungen",
   "quality_custom_hint": "Eigene Qualitätseinstellungen sind aktiv.",
   "nav_scripting": "JS-Skripte & Plugins",
-  "size_unclown": "Unbekannt"
-  }
+  "size_unknown": "Unbekannte Größe",
+  "report.file": "Datei",
+  "report.status": "Status",
+  "report.message": "Meldung",
+  "report.output_file": "Ausgabedatei",
+  "report.total": "Gesamt",
+  "report.success": "Erfolgreich",
+  "report.failed": "Fehler",
+  "report.skipped": "Übersprungen",
+  "report.output_dir": "Ausgabeordner",
+  "report.started_at": "Startzeit",
+  "report.title": "Konvertierungsbericht"
+}
 
 

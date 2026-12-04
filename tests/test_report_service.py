@@ -60,6 +60,21 @@ class ReportServiceTest(unittest.TestCase):
         raw = ReportService.to_json([])
         data = json.loads(raw)
         self.assertEqual(data["summary"]["total"], 0)
+    def test_csv_output_localized(self) -> None:
+        csv_en = ReportService.to_csv(self.results, language="en", output_dir="/tmp/out", started_at=1700000000.0)
+        self.assertIn("File", csv_en)
+        self.assertIn("Success", csv_en)
+        self.assertIn("Total", csv_en)
+
+        csv_pl = ReportService.to_csv(self.results, language="pl", output_dir="/tmp/out", started_at=1700000000.0)
+        self.assertIn("Plik", csv_pl)
+        self.assertIn("Sukces", csv_pl)
+        self.assertIn("Razem", csv_pl)
+
+        csv_de = ReportService.to_csv(self.results, language="de", output_dir="/tmp/out", started_at=1700000000.0)
+        self.assertIn("Datei", csv_de)
+        self.assertIn("Erfolgreich", csv_de)
+        self.assertIn("Gesamt", csv_de)
 
 
 if __name__ == "__main__":
