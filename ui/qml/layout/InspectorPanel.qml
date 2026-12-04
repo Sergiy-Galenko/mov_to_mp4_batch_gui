@@ -202,6 +202,7 @@ Rectangle {
                 Label { Layout.fillWidth: true; Layout.minimumWidth: 0; text: backend ? backend.infoCodec || "—" : "—"; color: Theme.textSecondary; font.family: Theme.monoFont; font.pixelSize: Theme.fontMeta; horizontalAlignment: Text.AlignRight; elide: Text.ElideRight }
                 Label { text: I18n.t("source_size"); color: Theme.textMuted; font.pixelSize: Theme.fontMeta }
                 Label { Layout.fillWidth: true; Layout.minimumWidth: 0; text: backend ? backend.infoSize || "—" : "—"; color: Theme.textSecondary; font.family: Theme.monoFont; font.pixelSize: Theme.fontMeta; horizontalAlignment: Text.AlignRight; elide: Text.ElideRight }
+                Label { objectName: "inspectorSourceSize"; Layout.fillWidth: true; Layout.minimumWidth: 0; text: root.hasSelection ? (backend && backend.infoSize ? backend.infoSize : I18n.t("size_unknown")) : "—"; color: Theme.textSecondary; font.family: Theme.monoFont; font.pixelSize: Theme.fontMeta; horizontalAlignment: Text.AlignRight; elide: Text.ElideRight }
             }
 
             Label { visible: !root.batchSelection; text: I18n.t("output_format"); color: Theme.textMuted; font.pixelSize: Theme.fontMeta }

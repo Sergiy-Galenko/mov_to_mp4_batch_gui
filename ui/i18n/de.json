@@ -1077,5 +1077,8 @@
   "audio_track": "Audiospur",
   "quality_custom": "Eigene Einstellungen",
   "quality_custom_hint": "Eigene Qualitätseinstellungen sind aktiv.",
-  "nav_scripting": "JS-Skripte & Plugins"
-}
+  "nav_scripting": "JS-Skripte & Plugins",
+  "size_unclown": "Unbekannt"
+  }
+
+

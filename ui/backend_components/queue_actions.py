@@ -384,7 +384,7 @@ class QueueActionsMixin:
         self._info_duration = "--:--"
         self._info_codec = "—"
         self._info_res = "—"
-        self._info_size = task.size_text or "—"
+        self._info_size = task.size_text if task.size_text not in ("", "—", "--") else ""
         self._info_container = "—"
         self._info_analysis = f"Тип: {task.media_type}"
         self._info_warnings = task.last_error or "—"

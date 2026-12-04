@@ -127,9 +127,9 @@ class MediaDetailsMixin:
         self._info_duration = format_time(info.duration)
         self._info_codec = f"{info.vcodec or '-'} / {info.acodec or '-'}"
         self._info_res = f"{info.width}x{info.height}" if info.width and info.height else "—"
-        self._info_size = format_bytes(info.size_bytes)
-        self._info_container = info.format_name or "—"
+        self._info_size = format_bytes(info.size_bytes) if info.size_bytes is not None else ""
         analysis_bits: List[str] = []
+
         if info.fps:
             fps_label = f"{info.fps:.3f} fps"
             if info.frame_rate_mode:

@@ -1085,5 +1085,6 @@
   "audio_track": "Аудіодоріжка",
   "quality_custom": "Власні параметри",
   "quality_custom_hint": "Використовуються власні параметри якості.",
-  "nav_scripting": "JS-скрипти та плагіни"
+  "nav_scripting": "JS-скрипти та плагіни",
+  "size_unclown": "Невідомий розмір"
 }

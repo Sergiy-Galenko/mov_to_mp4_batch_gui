@@ -50,6 +50,7 @@ class QueueViewMixin:
             except OSError:
                 return None
 
+
         source_size = file_size(item.path)
         output_size = file_size(output)
         return {
@@ -58,9 +59,9 @@ class QueueViewMixin:
             "audioTracks": info.audio_streams if info else 0,
             "audioTrackIndex": settings.audio_track_index,
             "outputExists": output_size is not None,
-            "sourceSize": format_bytes(source_size or 0),
-            "outputSize": format_bytes(output_size or 0),
-            "sizeChangePercent": round((1 - output_size / source_size) * 100, 1) if source_size and output_size else 0,
+            "sourceSize": format_bytes(source_size) if source_size is not None else "",
+            "outputSize": format_bytes(output_size) if output_size is not None else "",
+            "sizeChangePercent": round((1 - output_size / source_size) * 100, 1) if source_size is not None and source_size > 0 and output_size is not None else None,
             "errorText": (error.message + ". " + error.suggestion) if error else item.last_error,
             "errorCategory": error.category if error else "unknown",
             "name": item.path.name,
