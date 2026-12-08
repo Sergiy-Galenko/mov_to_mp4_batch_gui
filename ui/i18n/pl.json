@@ -379,6 +379,7 @@
   "reset_shortcut": "Reset",
   "reset_all_shortcuts": "Resetuj wszystko",
   "shortcut_conflict": "Konflikt skrótu",
+  "shortcut_conflict_message": "Klawisz „%1” jest już używany przez „%2”. Proszę wybrać inny klawisz.",
   "system_tray": "Zasobnik systemowy",
   "enable_tray": "Włącz zasobnik",
   "minimize_to_tray": "Minimalizuj do zasobnika",

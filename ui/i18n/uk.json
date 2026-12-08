@@ -387,6 +387,7 @@
   "reset_shortcut": "Скинути",
   "reset_all_shortcuts": "Скинути всі",
   "shortcut_conflict": "Конфлікт гарячих клавіш",
+  "shortcut_conflict_message": "Клавіша «%1» вже використовується дією «%2». Будь ласка, оберіть іншу клавішу.",
   "system_tray": "Системний трей",
   "enable_tray": "Увімкнути трей",
   "minimize_to_tray": "Згортати до трею",

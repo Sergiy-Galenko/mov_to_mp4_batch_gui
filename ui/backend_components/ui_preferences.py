@@ -314,7 +314,9 @@ class UiPreferencesMixin:
     def setShortcutKey(self, action_id: str, key: str) -> None:
         conflict = self.shortcut_manager.find_conflict(key, exclude_action=action_id)
         if conflict:
-            self._append_log("WARN", f"Shortcut conflict: {key} already used by {self.shortcut_manager.get_label(conflict)}")
+            conflict_label = self.shortcut_manager.get_label(conflict)
+            self.shortcutConflict.emit(key, conflict_label)
+            self._append_log("WARN", f"Shortcut conflict: {key} already used by {conflict_label}")
             return
         self.shortcut_manager.set_key(action_id, key)
         self.shortcutsChanged.emit()

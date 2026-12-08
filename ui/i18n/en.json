@@ -379,6 +379,7 @@
   "reset_shortcut": "Reset",
   "reset_all_shortcuts": "Reset all",
   "shortcut_conflict": "Shortcut conflict",
+  "shortcut_conflict_message": "The key \"%1\" is already used by \"%2\". Please choose a different key.",
   "system_tray": "System tray",
   "enable_tray": "Enable tray",
   "minimize_to_tray": "Minimize to tray",

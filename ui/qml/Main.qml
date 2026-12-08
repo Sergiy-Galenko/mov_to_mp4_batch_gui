@@ -2036,6 +2036,54 @@ ApplicationWindow {
         id: shortcutCheatSheet
     }
 
+    Dialog {
+        id: shortcutConflictDialog
+        objectName: "shortcutConflictDialog"
+        parent: Overlay.overlay
+        modal: true
+        focus: true
+        width: Math.min(520, root.width - Theme.space6 * 2)
+        title: I18n.t("shortcut_conflict")
+        standardButtons: Dialog.Ok
+        closePolicy: Popup.CloseOnEscape | Popup.CloseOnPressOutside
+
+        background: Rectangle {
+            color: Theme.panelBackground
+            radius: Theme.radiusMd
+            border.width: 1
+            border.color: Theme.borderDefault
+        }
+
+        contentItem: ColumnLayout {
+            spacing: Theme.space3
+
+            Label {
+                Layout.fillWidth: true
+                text: I18n.t("shortcut_conflict_message").arg(conflictKey).arg(conflictLabel)
+                color: Theme.textPrimary
+                font.pixelSize: Theme.fontSizeMd
+                font.weight: Font.DemiBold
+                wrapMode: Text.Wrap
+            }
+        }
+
+        property string conflictKey: ""
+        property string conflictLabel: ""
+
+        onOpened: {
+            // properties are set before opening from backend
+        }
+    }
+
+    Connections {
+        target: backend
+        onShortcutConflict: function(key, label) {
+            shortcutConflictDialog.conflictKey = key
+            shortcutConflictDialog.conflictLabel = label
+            shortcutConflictDialog.open()
+        }
+    }
+
     MontageEditorDialog {
         id: montageEditorDialog
         objectName: "montageEditorDialog"

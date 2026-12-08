@@ -379,6 +379,7 @@
   "reset_shortcut": "Zurücksetzen",
   "reset_all_shortcuts": "Alle zurücksetzen",
   "shortcut_conflict": "Shortcut-Konflikt",
+  "shortcut_conflict_message": "Die Taste „%1“ wird bereits von „%2“ verwendet. Bitte wählen Sie eine andere Taste.",
   "system_tray": "System-Tray",
   "enable_tray": "Tray aktivieren",
   "minimize_to_tray": "In Tray minimieren",
