@@ -233,7 +233,7 @@ ScrollView {
                     Layout.fillWidth: true
                     text: root.selectedDuration > 60.0
                         ? I18n.t("telegram_note_duration_warning")
-                        : ("Тривалість кружечка: " + (Math.round(root.selectedDuration * 10) / 10) + " с (Ліміт Telegram: 60.0 с) • Початок: " + root.formatTimecode(root.trimStart) + " • Кінець: " + root.formatTimecode(root.trimEnd))
+                        : I18n.t("telegram_note_duration_info", {duration: Math.round(root.selectedDuration * 10) / 10, start: root.formatTimecode(root.trimStart), end: root.formatTimecode(root.trimEnd)})
                     color: root.selectedDuration > 60.0 ? "#FF9999" : Theme.textPrimary
                     font.pixelSize: Theme.fontSizeSm
                 }

@@ -1089,7 +1089,23 @@
   "report.skipped": "Übersprungen",
   "report.output_dir": "Ausgabeordner",
   "report.started_at": "Startzeit",
-  "report.title": "Konvertierungsbericht"
+  "report.title": "Konvertierungsbericht",
+  "rotate_canonical_right": "90° rechts",
+  "rotate_canonical_left": "90° links",
+  "portrait_off": "Aus",
+  "portrait_9_16_1080_crop": "9:16 (1080x1920) - Zuschnitt",
+  "portrait_9_16_1080_blur": "9:16 (1080x1920) - Unschärfe",
+  "portrait_9_16_720_crop": "9:16 (720x1280) - Zuschnitt",
+  "portrait_9_16_720_blur": "9:16 (720x1280) - Unschärfe",
+  "position_top_left": "Oben links",
+  "position_top_right": "Oben rechts",
+  "position_bottom_left": "Unten links",
+  "position_bottom_right": "Unten rechts",
+  "position_center": "Mitte",
+  "telegram_note_duration_info": "Dauer der Videonotiz: {duration} s (Telegram-Limit: 60.0 s) • Start: {start} • Ende: {end}",
+  "report.subtitle": "Konvertierungsdetails",
+  "report.timestamp": "Konvertierungszeit",
+  "report.duration": "Dauer",
+  "report.file_size": "Dateigröße",
+  "report": "Bericht"
 }
-
-
