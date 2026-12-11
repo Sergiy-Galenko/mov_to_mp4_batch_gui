@@ -22,6 +22,7 @@ from services.subtitle_editing import (
     seconds,
     serialize_subtitles,
     split_cue,
+    validate_subtitles_before_export,
     word_cut,
 )
 from services.timeline_service import TimelineAudioTrack, TimelineClip, TimelineProject, TimelineService
@@ -35,7 +36,6 @@ def require_success(process):
 
 
 def export_path(path: str, extension: str, allowed: tuple[str, ...]) -> Path:
-    """Never silently overwrite a filename the save dialog did not confirm."""
     target = Path(path)
     if not target.suffix:
         target = target.with_suffix(extension)
@@ -188,7 +188,29 @@ class MontageEditing(BackgroundJob):
         except (ValueError, KeyError, TypeError) as exc:
             return {"ok": False, "error": str(exc)}
 
-    @QtCore.Slot(str, "QVariantMap", "QVariantMap", result=bool)
+    @QtCore.Slot("QVariantList", "QVariantMap", result=bool)
+    def validate_cues(self, cues, options=None):
+        """Validate subtitle cues before export.
+
+        Checks for overlapping cues, invalid time boundaries, and empty text.
+        Returns True if all cues are valid, False otherwise.
+        """
+        try:
+            if options is None:
+                options = {}
+            duration = options.get("duration")
+            errors = validate_subtitles_before_export(cues, duration)
+            if errors:
+                self._error = "\n".join(errors)
+                self.changed.emit()
+                return False
+            return True
+        except (ValueError, KeyError, TypeError) as exc:
+            self._error = str(exc) or "Subtitle validation failed"
+            self.changed.emit()
+            return False
+
+
     def exportSubtitles(self, source, document, options):
         path, selected_filter = QtWidgets.QFileDialog.getSaveFileName(
             None, "Subtitles", str(Path(source).with_suffix(".edited.srt")), "SubRip (*.srt);;WebVTT (*.vtt)"
@@ -196,17 +218,23 @@ class MontageEditing(BackgroundJob):
         if not path:
             return False
         try:
+            cues = document.get("cues", [])
+            duration = options.get("duration")
+            validation_errors = validate_subtitles_before_export(cues, duration)
+            if validation_errors:
+                raise ValueError("Subtitle validation failed:\n" + "\n".join(validation_errors))
             target = export_path(path, ".vtt" if "vtt" in selected_filter else ".srt", (".srt", ".vtt"))
             if target.resolve() in {Path(source).resolve(), Path(document.get("music") or source).resolve()}:
                 raise ValueError("The output cannot overwrite an input file")
             ranges = self._ranges(document, options)
-            text = serialize_subtitles(retime_cues(document.get("cues", []), ranges), target.suffix[1:].lower())
+            text = serialize_subtitles(retime_cues(cues, ranges), target.suffix[1:].lower())
             self._write_text(target, text)
             return True
         except (OSError, ValueError) as exc:
             self._error = str(exc)
             self.changed.emit()
             return False
+
 
     @staticmethod
     def _write_text(path, text):
@@ -333,6 +361,11 @@ class MontageEditing(BackgroundJob):
                 document.get("music") and output.resolve() == Path(document["music"]).resolve()
             ):
                 raise ValueError("The output cannot overwrite an input file")
+            if document.get("burn_subtitles") and document.get("cues"):
+                duration = options.get("duration")
+                validation_errors = validate_subtitles_before_export(document["cues"], duration)
+                if validation_errors:
+                    raise ValueError("Subtitle validation failed:\n" + "\n".join(validation_errors))
             context.progress("exporting", 10)
             with tempfile.TemporaryDirectory(prefix=".montage-export-", dir=output.parent) as folder:
                 temporary = Path(folder) / "output.mp4"

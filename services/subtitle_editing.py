@@ -177,3 +177,63 @@ def scenes_from_timestamps(timestamps: list, duration: float, minimum=0.5) -> li
             boundaries.append(time)
     boundaries.append(duration)
     return [{"start": a, "end": b, "selected": True} for a, b in pairwise(boundaries) if b > a]
+
+
+def validate_subtitle_timeline(cues: list, duration: float | None = None) -> list[str]:
+    
+    errors: list[str] = []
+    normalized = normalize_cues(cues, duration)
+    limit = seconds(duration) if duration is not None else None
+
+    for index, cue in enumerate(normalized):
+        start, end = cue["start"], cue["end"]
+        text = cue.get("text", "").strip()
+        label = f"subtitle #{index + 1}" + (f" ({text[:30]}...)" if text else "")
+
+        if end <= start:
+            errors.append(f"{label}: end time {end}s is not after start time {start}s")
+        if not text:
+            errors.append(f"{label}: empty text")
+
+        for other_index, other in enumerate(normalized[index + 1 :], start=index + 1):
+            other_start, other_end = other["start"], other["end"]
+            if start < other_end and other_start < end:
+                errors.append(
+                    f"{label} overlaps with subtitle #{other_index + 1} "
+                    f"({other_start}s-{other_end}s)"
+                )
+
+    for index in range(len(normalized) - 1):
+        current_end = normalized[index]["end"]
+        next_start = normalized[index + 1]["start"]
+        if next_start > current_end + 0.5:
+            errors.append(
+                f"Gap of {round(next_start - current_end, 2)}s between subtitle #{index + 1} "
+                f"and subtitle #{index + 2}"
+            )
+
+    return errors
+
+
+def validate_subtitle_words(cues: list) -> list[str]:
+    
+    errors: list[str] = []
+    for index, cue in enumerate(normalize_cues(cues)):
+        text = cue.get("text", "").strip()
+        if not text:
+            continue
+        words = re.findall(r"\S+", text)
+        label = f"subtitle #{index + 1}"
+        for word_index in range(len(words) - 1):
+            if words[word_index].lower() == words[word_index + 1].lower():
+                errors.append(f"{label}: repeated word '{words[word_index]}'")
+                break
+    return errors
+
+
+def validate_subtitles_before_export(cues: list, duration: float | None = None) -> list[str]:
+   
+    errors: list[str] = []
+    errors.extend(validate_subtitle_timeline(cues, duration))
+    errors.extend(validate_subtitle_words(cues))
+    return errors

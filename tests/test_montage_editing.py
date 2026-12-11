@@ -434,3 +434,146 @@ def test_real_scene_detection_and_selected_scene_exports(studio, ffmpeg, media, 
     assert not service.error
     folder = Path(service.result["path"])
     assert len(list(folder.glob("*.mp4"))) == 2
+
+
+def test_validate_subtitle_timeline_detects_overlaps():
+    from services.subtitle_editing import validate_subtitle_timeline
+
+    cues = [
+        {"start": 0, "end": 3, "text": "First subtitle"},
+        {"start": 2, "end": 5, "text": "Overlapping subtitle"},
+    ]
+    errors = validate_subtitle_timeline(cues, duration=10)
+    assert any("overlaps" in error for error in errors)
+
+
+def test_validate_subtitle_timeline_detects_gaps():
+    from services.subtitle_editing import validate_subtitle_timeline
+
+    cues = [
+        {"start": 0, "end": 1, "text": "First"},
+        {"start": 3, "end": 4, "text": "Second after gap"},
+    ]
+    errors = validate_subtitle_timeline(cues, duration=10)
+    assert any("Gap" in error for error in errors)
+
+
+def test_validate_subtitle_timeline_detects_end_before_start():
+    from services.subtitle_editing import validate_subtitle_timeline
+
+    cues = [
+        {"start": 5, "end": 3, "text": "Invalid order"},
+    ]
+    try:
+        validate_subtitle_timeline(cues, duration=10)
+        assert False, "Expected ValueError"
+    except ValueError as exc:
+        assert "end must be after its start" in str(exc)
+
+
+def test_validate_subtitle_timeline_valid_cues_pass():
+    from services.subtitle_editing import validate_subtitle_timeline
+
+    cues = [
+        {"start": 0, "end": 1, "text": "First"},
+        {"start": 1, "end": 2, "text": "Second"},
+    ]
+    errors = validate_subtitle_timeline(cues, duration=10)
+    assert errors == []
+
+
+def test_validate_subtitle_words_detects_repeats():
+    from services.subtitle_editing import validate_subtitle_words
+
+    cues = [
+        {"start": 0, "end": 2, "text": "Hello hello world"},
+    ]
+    errors = validate_subtitle_words(cues)
+    assert any("repeated word" in error for error in errors)
+
+
+def test_validate_subtitle_words_no_repeats_pass():
+    from services.subtitle_editing import validate_subtitle_words
+
+    cues = [
+        {"start": 0, "end": 2, "text": "Hello world test"},
+    ]
+    errors = validate_subtitle_words(cues)
+    assert errors == []
+
+
+def test_validate_subtitles_before_export_combined():
+    from services.subtitle_editing import validate_subtitles_before_export
+
+    cues = [
+        {"start": 0, "end": 3, "text": "Hello hello world"},
+        {"start": 2, "end": 5, "text": "Overlapping"},
+    ]
+    errors = validate_subtitles_before_export(cues, duration=10)
+    assert any("repeated word" in error for error in errors)
+    assert any("overlaps" in error for error in errors)
+
+
+def test_validate_subtitle_timeline_detects_empty_text():
+    from services.subtitle_editing import validate_subtitle_timeline
+
+    cues = [
+        {"start": 0, "end": 1, "text": "First"},
+        {"start": 1, "end": 2, "text": ""},
+    ]
+    errors = validate_subtitle_timeline(cues, duration=10)
+    assert any("empty text" in error for error in errors)
+
+
+def test_validate_subtitles_before_export_detects_empty_text():
+    from services.subtitle_editing import validate_subtitles_before_export
+
+    cues = [
+        {"start": 0, "end": 1, "text": "First"},
+        {"start": 1, "end": 2, "text": ""},
+    ]
+    errors = validate_subtitles_before_export(cues, duration=10)
+    assert any("empty text" in error for error in errors)
+
+
+def test_validate_cues_returns_true_for_valid_cues():
+    from services.montage_editing import MontageEditing
+
+    editor = MontageEditing(None)
+    cues = [
+        {"start": 0, "end": 1, "text": "First"},
+        {"start": 1, "end": 2, "text": "Second"},
+    ]
+    assert editor.validate_cues(cues, {"duration": 10}) is True
+
+
+def test_validate_cues_returns_false_for_overlapping_cues():
+    from services.montage_editing import MontageEditing
+
+    editor = MontageEditing(None)
+    cues = [
+        {"start": 0, "end": 3, "text": "First"},
+        {"start": 2, "end": 5, "text": "Second"},
+    ]
+    assert editor.validate_cues(cues, {"duration": 10}) is False
+
+
+def test_validate_cues_returns_false_for_empty_text():
+    from services.montage_editing import MontageEditing
+
+    editor = MontageEditing(None)
+    cues = [
+        {"start": 0, "end": 1, "text": "First"},
+        {"start": 1, "end": 2, "text": ""},
+    ]
+    assert editor.validate_cues(cues, {"duration": 10}) is False
+
+
+def test_validate_cues_returns_false_for_end_before_start():
+    from services.montage_editing import MontageEditing
+
+    editor = MontageEditing(None)
+    cues = [
+        {"start": 5, "end": 3, "text": "Invalid"},
+    ]
+    assert editor.validate_cues(cues, {"duration": 10}) is False
