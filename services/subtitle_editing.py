@@ -180,10 +180,8 @@ def scenes_from_timestamps(timestamps: list, duration: float, minimum=0.5) -> li
 
 
 def validate_subtitle_timeline(cues: list, duration: float | None = None) -> list[str]:
-    
     errors: list[str] = []
     normalized = normalize_cues(cues, duration)
-    limit = seconds(duration) if duration is not None else None
 
     for index, cue in enumerate(normalized):
         start, end = cue["start"], cue["end"]
@@ -216,7 +214,6 @@ def validate_subtitle_timeline(cues: list, duration: float | None = None) -> lis
 
 
 def validate_subtitle_words(cues: list) -> list[str]:
-    
     errors: list[str] = []
     for index, cue in enumerate(normalize_cues(cues)):
         text = cue.get("text", "").strip()
@@ -232,7 +229,6 @@ def validate_subtitle_words(cues: list) -> list[str]:
 
 
 def validate_subtitles_before_export(cues: list, duration: float | None = None) -> list[str]:
-   
     errors: list[str] = []
     errors.extend(validate_subtitle_timeline(cues, duration))
     errors.extend(validate_subtitle_words(cues))

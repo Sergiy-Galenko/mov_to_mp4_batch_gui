@@ -393,7 +393,12 @@ def test_comparison_shows_frames_seeks_and_plays_in_sync(studio, media):
     assert after.videoSink().videoFrame().isValid()
     assert before.audioOutput().isMuted()
     invoke(comparison, "seek", 1500)
-    QTest.qWait(200)
+    # Seeking updates position before the decoder presents the requested frame.
+    for _ in range(250):
+        if all(player.videoSink().videoFrame().startTime() >= 1_400_000 for player in (before, after)):
+            break
+        QTest.qWait(20)
+    assert all(player.videoSink().videoFrame().startTime() >= 1_400_000 for player in (before, after))
     assert comparison.property("driftMs") <= 80
     assert after.videoSink().videoFrame().toImage().pixelColor(50, 40).lightness() > 230
     invoke(comparison, "togglePlayback")
@@ -464,11 +469,8 @@ def test_validate_subtitle_timeline_detects_end_before_start():
     cues = [
         {"start": 5, "end": 3, "text": "Invalid order"},
     ]
-    try:
+    with pytest.raises(ValueError, match="end must be after its start"):
         validate_subtitle_timeline(cues, duration=10)
-        assert False, "Expected ValueError"
-    except ValueError as exc:
-        assert "end must be after its start" in str(exc)
 
 
 def test_validate_subtitle_timeline_valid_cues_pass():

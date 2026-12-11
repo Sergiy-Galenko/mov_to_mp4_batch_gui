@@ -2059,7 +2059,7 @@ ApplicationWindow {
 
             Label {
                 Layout.fillWidth: true
-                text: I18n.t("shortcut_conflict_message").arg(conflictKey).arg(conflictLabel)
+                text: I18n.t("shortcut_conflict_message").arg(shortcutConflictDialog.conflictKey).arg(shortcutConflictDialog.conflictLabel)
                 color: Theme.textPrimary
                 font.pixelSize: Theme.fontSizeMd
                 font.weight: Font.DemiBold
@@ -2077,7 +2077,7 @@ ApplicationWindow {
 
     Connections {
         target: backend
-        onShortcutConflict: function(key, label) {
+        function onShortcutConflict(key, label) {
             shortcutConflictDialog.conflictKey = key
             shortcutConflictDialog.conflictLabel = label
             shortcutConflictDialog.open()

@@ -9,10 +9,11 @@ import csv
 import html
 import io
 import json
-from app.localization import translate
 import time
 from pathlib import Path
 from typing import Any
+
+from app.localization import translate
 
 
 class ReportService:
