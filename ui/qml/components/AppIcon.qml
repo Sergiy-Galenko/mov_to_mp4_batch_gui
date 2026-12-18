@@ -160,6 +160,9 @@ Canvas {
         } else if (name === "expand") {
             line(4, 9, 4, 4); line(4, 4, 9, 4); line(15, 4, 20, 4); line(20, 4, 20, 9)
             line(20, 15, 20, 20); line(20, 20, 15, 20); line(9, 20, 4, 20); line(4, 20, 4, 15)
+        } else if (name === "compress") {
+            line(6, 6, 6, 4); line(6, 4, 9, 4); line(14, 4, 18, 4); line(18, 4, 18, 6)
+            line(18, 18, 18, 14); line(18, 18, 14, 18); line(6, 18, 6, 14); line(6, 18, 9, 18)
         } else if (name === "safe-area") {
             rect(3, 3, 18, 18, 2); rect(7, 7, 10, 10, 1)
         } else if (name === "cursor") {

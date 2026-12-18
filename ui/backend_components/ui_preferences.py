@@ -880,3 +880,44 @@ class UiPreferencesMixin:
         elif level == "warning":
             icon = QtWidgets.QSystemTrayIcon.Warning
         self.system_tray.notify(title, message, icon)
+
+    # --- Queue filter persistence ---
+
+    @QtCore.Property(str, notify=CoreMixin.queueFilterChanged)
+    def queueSearch(self) -> str:
+        return str(self.settings_manager.state.get("queue_search", ""))
+
+    @queueSearch.setter
+    def queueSearch(self, value: str) -> None:
+        val = str(value or "").strip()
+        if self.queueSearch == val:
+            return
+        self.settings_manager.state["queue_search"] = val
+        self._save_state()
+        self.queueFilterChanged.emit()
+
+    @QtCore.Property(str, notify=CoreMixin.queueFilterChanged)
+    def queueStatusFilter(self) -> str:
+        return str(self.settings_manager.state.get("queue_status", "all"))
+
+    @queueStatusFilter.setter
+    def queueStatusFilter(self, value: str) -> None:
+        val = str(value or "all").strip()
+        if self.queueStatusFilter == val:
+            return
+        self.settings_manager.state["queue_status"] = val
+        self._save_state()
+        self.queueFilterChanged.emit()
+
+    @QtCore.Property(str, notify=CoreMixin.queueFilterChanged)
+    def queueMediaKind(self) -> str:
+        return str(self.settings_manager.state.get("queue_media_kind", "all"))
+
+    @queueMediaKind.setter
+    def queueMediaKind(self, value: str) -> None:
+        val = str(value or "all").strip()
+        if self.queueMediaKind == val:
+            return
+        self.settings_manager.state["queue_media_kind"] = val
+        self._save_state()
+        self.queueFilterChanged.emit()

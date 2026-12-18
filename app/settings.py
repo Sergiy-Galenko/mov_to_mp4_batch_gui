@@ -77,6 +77,10 @@ SETTINGS_SCHEMA = {
     "subtitle_style_enabled": (bool, False),
     "cloud_upload_enabled": (bool, False),
     "language": (str, "uk"),
+    "queue_search": (str, ""),
+    "queue_status": (str, "all"),
+    "queue_media_kind": (str, "all"),
+    
 }
 
 

@@ -245,5 +245,9 @@ def main(argv: list[str] | None = None) -> int:
     return 1 if failed or not summary_received else 0
 
 
+    def que_save_pars_info():
+        
+
+
 if __name__ == "__main__":
     raise SystemExit(main())

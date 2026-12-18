@@ -262,6 +262,11 @@ class CoreMixin:
         self._last_settings_map = self.settings_manager.last_settings()
         self._show_onboarding = False
 
+        # Restore persisted queue filter state
+        self._saved_queue_search = str(state.get("queue_search", ""))
+        self._saved_queue_status = str(state.get("queue_status", "all"))
+        self._saved_queue_media_kind = str(state.get("queue_media_kind", "all"))
+
         restored_items = self.queue_manager.deserialize_tasks(
             state.get("queue_items", []),
             pending_recovery=bool(state.get("pending_recovery")),
@@ -377,6 +382,17 @@ class CoreMixin:
     def _schedule_state_save(self) -> None:
         if not self._state_save_timer.isActive():
             self._state_save_timer.start()
+
+    @QtCore.Slot()
+    def applySavedQueueFilter(self) -> None:
+        """Apply persisted queue filter state after QML is ready."""
+        if hasattr(self, "_saved_queue_search"):
+            self.queue_filter_model.set_filters(
+                self._saved_queue_search,
+                self._saved_queue_status,
+                self._saved_queue_media_kind,
+            )
+            self.queueFilterChanged.emit()
 
     @QtCore.Slot()
     def shutdown(self) -> None:

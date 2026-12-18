@@ -86,6 +86,17 @@ Rectangle {
                 hint: I18n.t("close") + " (Esc)"
                 onClicked: editor.cancelAndClose()
             }
+
+            EditorButton {
+                objectName: "editorFullscreenButton"
+                iconOnly: true
+                iconName: editor.isFullscreen ? "compress" : "expand"
+                variant: "icon"
+                text: I18n.t("editor.fullscreen")
+                shortcut: "F11"
+                hint: I18n.t("editor.fullscreen") + " (F11)"
+                onClicked: editor.toggleFullscreen()
+            }
         }
 
         Rectangle { Layout.fillWidth: true; Layout.preferredHeight: 1; color: EditorTheme.borderSubtle }

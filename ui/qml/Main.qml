@@ -112,6 +112,7 @@ ApplicationWindow {
     property bool formValid: true
     property string queueSearchText: ""
     property string queueStatusFilter: "all"
+    property string queueMediaKind: "all"
     property bool queueShowThumbnail: true
     property bool queueShowMetrics: true
     property bool queueShowActions: true
@@ -190,6 +191,7 @@ ApplicationWindow {
     property int selectedIndex: -1
 
     onQueueSearchTextChanged: {
+        if (backend) backend.queueSearch = queueSearchText
         if (queueSearchText.length === 0) syncQueueFilter()
         else queueSearchTimer.restart()
     }
@@ -199,13 +201,20 @@ ApplicationWindow {
         interval: 180
         onTriggered: root.syncQueueFilter()
     }
-    onQueueStatusFilterChanged: syncQueueFilter()
+    onQueueStatusFilterChanged: {
+        if (backend) backend.queueStatusFilter = queueStatusFilter
+        syncQueueFilter()
+    }
+    onQueueMediaKindChanged: {
+        if (backend) backend.queueMediaKind = queueMediaKind
+        syncQueueFilter()
+    }
     onActiveWorkspaceModeChanged: syncQueueFilter()
 
     function syncQueueFilter() {
         queueSearchTimer.stop()
         if (backend)
-            backend.setQueueFilter(root.queueSearchText, root.queueStatusFilter, workspaceMediaType())
+            backend.setQueueFilter(root.queueSearchText, root.queueStatusFilter, root.queueMediaKind)
     }
 
     function refreshSelectedDetails() {
@@ -945,6 +954,7 @@ ApplicationWindow {
             backend.startSystemScan()
             scheduleSettingsSync()
             syncQueueFilter()
+            backend.applySavedQueueFilter()
             Qt.callLater(function() { settingsHistory.reset() })
         }
     }

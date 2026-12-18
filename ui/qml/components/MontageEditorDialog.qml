@@ -27,6 +27,7 @@ Window {
     readonly property bool compactLayout: width < 1180
     property bool compactInspectorMode: false
     property bool viewerMaximized: false
+    property bool isFullscreen: false
     property int activeWorkspacePage: 2
     property string activeWorkspace: "edit"
     property int libraryPage: 0
@@ -90,6 +91,7 @@ Window {
     onCropHChanged: updateCrop()
     onCropAspectChanged: if (!syncing && selected.kind === "video") project.editSelected({crop_aspect: cropAspect})
     onAudioEnabledChanged: if (!syncing && selected.kind === "video") project.editSelected({audio_enabled: audioEnabled})
+    onIsFullscreenChanged: visibility = isFullscreen ? Window.FullScreen : Window.Windowed
 
     function updateCrop() {
         if (!syncing && selected.kind === "video") project.editSelected({crop: cropEnabled ? [cropX, cropY, cropW, cropH] : []})
@@ -129,6 +131,7 @@ Window {
     function markIn() { if (selected.kind === "video") inPoint = Math.min(outPoint - 1/fps, viewer.sourcePosition) }
     function markOut() { if (selected.kind === "video") outPoint = Math.max(inPoint + 1/fps, viewer.sourcePosition) }
     function togglePlayback() { viewer.togglePlayback() }
+    function toggleFullscreen() { isFullscreen = !isFullscreen }
     function chooseWorkspace(workspace) {
         var key = typeof workspace === "number"
             ? ["media", "titles", "edit", "color", "audio", "deliver"][workspace]
@@ -266,6 +269,7 @@ Window {
     Shortcut { sequence: "-"; enabled: root.active && !root.textEditing; onActivated: timelineZoom = Math.max(.5, timelineZoom / 1.3) }
     Shortcut { sequence: "?"; enabled: root.active && !root.textEditing; onActivated: shortcutsDialog.open() }
     Shortcut { sequence: "Escape"; enabled: root.active && !root.textEditing; onActivated: root.cancelAndClose() }
+    Shortcut { sequence: "F11"; enabled: root.active; onActivated: root.toggleFullscreen() }
     Shortcut { sequences: [StandardKey.Copy]; enabled: root.active && !root.textEditing; onActivated: root.copyClip() }
     Shortcut { sequences: [StandardKey.Paste]; enabled: root.active && !root.textEditing; onActivated: root.pasteClip() }
 
